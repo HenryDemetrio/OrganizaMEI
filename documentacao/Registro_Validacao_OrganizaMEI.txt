@@ -1,0 +1,36 @@
+ORGANIZAMEI — REGISTRO DO RETORNO INICIAL
+
+Data da atividade: 20/11/2026 (sexta-feira).
+Participante externo: um proprietário de empresa de calhas, padrasto de Henry.
+Forma de participação: exploração da aplicação com os dados de demonstração
+já existentes. Não foi acompanhado um fluxo completo com dados reais.
+
+RETORNO
+O participante considerou o sistema útil para registrar os serviços da empresa.
+Foram apontados ausência de endereços, cadastros repetidos, entrada confusa de
+valores brasileiros, falta de destaque para atraso e dificuldade com a tabela
+no celular. Também fizeram falta quantidade, material e tipo de serviço.
+Uma descrição de 110 caracteres excedia o limite antigo sem aviso adequado.
+
+ALTERAÇÕES IMPLEMENTADAS EM 22/11/2026
+- Endereço do cliente e local do serviço separados, com opção de copiar.
+- Verificação de duplicidade na API, respeitando a conta e as diferenças dos dados.
+- Valor brasileiro aceito e formatos incorretos recusados com mensagem.
+- Atrasos destacados com texto e cor, contagem e filtro.
+- Cartões de serviços no celular com as ações da tabela.
+- Tipo, material, quantidade, unidade e valor unitário opcionais.
+- Descrição de até 1.000 caracteres, contador e aviso sem cortar o texto digitado.
+
+Os campos opcionais e as unidades variadas mantêm a proposta de atender MEIs
+de diferentes atividades. O cálculo por quantidade não substitui o valor fechado.
+
+VERIFICAÇÃO E CONTINUIDADE
+Passaram 45 casos automatizados de API, formatação, datas, backup e migração.
+Os eventos dos novos formulários e cartões foram executados com API real em
+DOM automatizado. Isso não equivale a uma conferência visual de navegador.
+O participante ainda não avaliou as alterações. A próxima rodada deve observar
+se os campos ficaram claros, se o valor é entendido e se os cartões ajudam.
+
+Este registro apoia a documentação do projeto. Identificação completa, horas,
+assinaturas e outros campos dos formulários oficiais devem corresponder aos
+registros efetivos do grupo. Não há medição de produtividade ou uso contínuo.

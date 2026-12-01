@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrganizaMEI | Entrar</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css"><script src="api.js" defer></script><script src="login.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="marca" href="login.html">OrganizaMEI</a></header>
+  <main class="login-layout container">
+    <section><p class="sobretitulo">CONTROLE DO DIA A DIA</p><h1>Seu trabalho em ordem.</h1><p class="sub">Clientes, serviços e pagamentos em um só lugar.</p></section>
+    <section class="painel"><h2 id="tituloLogin">Entrar</h2>
+      <form id="formLogin" novalidate>
+        <div id="campoNome" hidden><label for="nome">Seu nome</label><input id="nome" maxlength="80" autocomplete="name"></div>
+        <label for="email">E-mail</label><input id="email" type="email" required maxlength="100" autocomplete="username">
+        <label for="senha">Senha</label><input id="senha" type="password" required maxlength="128" autocomplete="current-password">
+        <p id="mensagemLogin" role="status" aria-live="polite"></p>
+        <button class="botao" id="entrar" type="submit">Entrar</button>
+        <button class="acao-texto" id="alternarCadastro" type="button">Criar uma conta</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+22/11/2026 - JavaScript da interface executado em DOM automatizado (jsdom), conectado à API real e a uma cópia do SQLite.
+Este ensaio verifica eventos e dados; não é uma inspeção visual do navegador.
+
+- Painel carregou a conta e os três clientes pela API.
+- Endereço exibido; duplicidade recusada na tela sem criar outro registro.
+- Valor brasileiro salvo como 120050 centavos; formato inválido recusado; descrição de 110 caracteres preservada; prazo vencido sinalizado nos cartões.
+- Edição pelos cartões e cálculo automático de 2,5 horas × R$ 50,10 = R$ 125,25.
+- Excesso de descrição continua no campo, exibe limite e não altera o registro.
+- Mudança de situação pelo cartão remove o aviso de atraso quando concluído.
+- Registros temporários removidos; nenhum erro JavaScript não tratado no DOM.

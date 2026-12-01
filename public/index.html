@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel do OrganizaMEI para organizar clientes, serviços e pagamentos de pequenos prestadores.">
+  <title>OrganizaMEI | Painel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script src="shared/formatacao.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+  <div id="aplicacao" hidden>
+  <header class="topbar">
+    <a class="marca" href="#inicio">OrganizaMEI</a>
+    <nav aria-label="Navegação principal">
+      <a href="#inicio">Visão geral</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#servicos">Serviços</a>
+    </nav>
+  </header>
+  <main class="container" id="inicio">
+    <section class="intro">
+      <div><p class="sobretitulo">CONTROLE DO DIA A DIA</p><h1>Visão geral</h1><p class="sub">Clientes, serviços e pagamentos em um só lugar.</p></div>
+      <div class="conta"><span id="nomeConta"></span><button class="botao leve" id="sair" type="button">Sair</button></div>
+    </section>
+    <section class="resumos" aria-label="Resumo">
+      <article class="card-resumo"><span>Clientes</span><strong id="totalClientes">0</strong></article>
+      <article class="card-resumo"><span>Serviços em andamento</span><strong id="totalAndamento">0</strong></article>
+      <article class="card-resumo"><span>Pagamentos pendentes</span><strong id="valorPendente">R$ 0,00</strong></article>
+      <article class="card-resumo resumo-atrasos"><span>Serviços atrasados</span><strong id="totalAtrasados">0</strong></article>
+    </section>
+    <section class="painel" id="acompanhamento" aria-labelledby="tituloServicosRecentes">
+      <div class="titulo-secao"><div><p class="sobretitulo">ACOMPANHAMENTO</p><h2 id="tituloServicosRecentes">Serviços cadastrados</h2></div><a class="link-botao" href="#servicos">Cadastrar serviço</a></div>
+      <div class="filtros">
+        <label class="sr-only" for="busca">Buscar serviço ou cliente</label><input id="busca" type="search" placeholder="Buscar serviço ou cliente">
+        <label class="sr-only" for="filtroStatus">Filtrar por situação</label>
+        <select id="filtroStatus"><option value="">Todas as situações</option><option value="Pendente">Pendente</option><option value="Em andamento">Em andamento</option><option value="Concluído">Concluído</option></select>
+        <label class="filtro-atrasados"><input id="filtroAtrasados" type="checkbox"> Somente atrasados</label>
+      </div>
+      <div class="tabela-wrap">
+        <table><thead><tr><th scope="col">Serviço</th><th scope="col">Cliente</th><th scope="col">Prazo</th><th scope="col">Valor</th><th scope="col">Situação</th><th scope="col">Pagamento</th><th scope="col">Ações</th></tr></thead><tbody id="listaServicos"></tbody></table>
+      </div>
+      <div id="cartoesServicos" class="cartoes-servicos" aria-label="Serviços cadastrados"></div>
+      <p class="vazio" id="vazioServicos">Nenhum serviço cadastrado ainda.</p>
+    </section>
+    <div class="colunas">
+      <section class="painel" id="clientes" aria-labelledby="tituloClientes">
+        <div class="titulo-secao"><div><p class="sobretitulo">CADASTRO</p><h2 id="tituloClientes">Clientes</h2></div></div>
+        <form id="formCliente">
+          <input id="clienteEditando" type="hidden">
+          <label for="nomeCliente">Nome</label><input id="nomeCliente" name="nome" required maxlength="80" autocomplete="name">
+          <label for="telefoneCliente">Telefone</label><input id="telefoneCliente" name="telefone" type="tel" maxlength="20" autocomplete="tel">
+          <label for="emailCliente">E-mail</label><input id="emailCliente" name="email" type="email" maxlength="100" autocomplete="email">
+          <label for="enderecoCliente">Endereço do cliente <span class="opcional">(opcional)</span></label><input id="enderecoCliente" name="endereco" maxlength="240" autocomplete="street-address" placeholder="Rua, número, bairro e cidade">
+          <button class="botao" type="submit">Salvar cliente</button> <button class="botao leve" id="cancelarCliente" type="button" hidden>Cancelar edição</button>
+        </form>
+        <ul class="lista-clientes" id="listaClientes"></ul><p class="vazio" id="vazioClientes">Nenhum cliente cadastrado.</p>
+      </section>
+      <section class="painel" id="servicos" aria-labelledby="tituloNovoServico">
+        <div class="titulo-secao"><div><p class="sobretitulo">CADASTRO</p><h2 id="tituloNovoServico">Novo serviço</h2></div></div>
+        <form id="formServico">
+          <input id="servicoEditando" type="hidden">
+          <label for="clienteServico">Cliente</label><select id="clienteServico" required><option value="">Selecione um cliente</option></select>
+          <label for="descricaoServico">Descrição</label><textarea id="descricaoServico" required rows="3" aria-describedby="descricaoAjuda" placeholder="Descreva o trabalho, os detalhes e as observações"></textarea>
+          <p id="descricaoAjuda" class="ajuda-campo" aria-live="polite">0 de 1.000 caracteres. O texto não será cortado.</p>
+          <label for="enderecoServico">Local do serviço <span class="opcional">(opcional)</span></label><input id="enderecoServico" maxlength="240" placeholder="Endereço da obra, atendimento ou entrega">
+          <button class="acao-texto" id="usarEnderecoCliente" type="button">Usar endereço do cliente</button>
+          <div class="campos-duplos"><div><label for="prazoServico">Prazo</label><input id="prazoServico" type="date" required></div><div><label for="valorServico">Valor total (R$)</label><input id="valorServico" type="text" inputmode="decimal" required placeholder="1.200,50" aria-describedby="valorAjuda"></div></div>
+          <p class="ajuda-campo" id="valorAjuda">Informe o total em reais. Ex.: 1.200,50.</p>
+          <details id="detalhesAdicionais" class="detalhes-formulario">
+            <summary>Quantidade, material e tipo de serviço <span class="opcional">(opcional)</span></summary>
+            <p class="ajuda-campo">Use em qualquer atividade: metros de instalação, horas de trabalho, unidades ou área de pintura.</p>
+            <label for="tipoServico">Tipo de serviço</label><input id="tipoServico" maxlength="80" placeholder="Ex.: instalação, manutenção, consultoria">
+            <label for="materialServico">Material ou recurso utilizado</label><input id="materialServico" maxlength="120" placeholder="Ex.: alumínio, tinta, peças de reposição">
+            <div class="campos-duplos"><div><label for="quantidadeServico">Quantidade</label><input id="quantidadeServico" type="text" inputmode="decimal" placeholder="Ex.: 12,5"></div><div><label for="unidadeServico">Unidade de medida</label><select id="unidadeServico"><option value="un">Unidade</option><option value="m">Metro</option><option value="m²">Metro quadrado</option><option value="hora">Hora</option><option value="dia">Dia</option><option value="kg">Quilograma</option><option value="litro">Litro</option><option value="serviço">Serviço</option></select></div></div>
+            <label for="valorUnitarioServico">Valor por unidade (R$)</label><input id="valorUnitarioServico" type="text" inputmode="decimal" placeholder="Ex.: 80,00" aria-describedby="calculoAjuda">
+            <p id="calculoAjuda" class="ajuda-campo" aria-live="polite">Ao preencher quantidade e valor por unidade, o total será calculado. Caso contrário, informe o total diretamente.</p>
+          </details>
+          <button class="botao" type="submit">Salvar serviço</button> <button class="botao leve" id="cancelarServico" type="button" hidden>Cancelar edição</button>
+        </form>
+
+      </section>
+    </div>
+
+  </main>
+  <footer><p>OrganizaMEI · projeto acadêmico</p></footer>
+  </div>
+</body>
+</html>

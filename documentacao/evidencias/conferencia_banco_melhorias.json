@@ -1,0 +1,209 @@
+{
+  "data": "22/11/2026",
+  "versao": "0.4.1",
+  "integridade": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "chaves_estrangeiras": [],
+  "tabelas": {
+    "usuarios": {
+      "registros": 1,
+      "colunas": [
+        {
+          "nome": "id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "nome",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "email",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "senha_hash",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "criado_em",
+          "tipo": "TEXT"
+        }
+      ],
+      "relacionamentos": []
+    },
+    "clientes": {
+      "registros": 3,
+      "colunas": [
+        {
+          "nome": "id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "usuario_id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "nome",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "telefone",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "email",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "criado_em",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "endereco",
+          "tipo": "TEXT"
+        }
+      ],
+      "relacionamentos": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "usuarios",
+          "from": "usuario_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    "servicos": {
+      "registros": 3,
+      "colunas": [
+        {
+          "nome": "id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "usuario_id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "cliente_id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "descricao",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "endereco_servico",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "tipo_servico",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "material",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "quantidade",
+          "tipo": "REAL"
+        },
+        {
+          "nome": "unidade",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "valor_unitario_centavos",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "prazo",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "valor_centavos",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "status",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "pago",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "criado_em",
+          "tipo": "TEXT"
+        }
+      ],
+      "relacionamentos": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "clientes",
+          "from": "cliente_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "clientes",
+          "from": "usuario_id",
+          "to": "usuario_id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "usuarios",
+          "from": "usuario_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    "sessoes": {
+      "registros": 0,
+      "colunas": [
+        {
+          "nome": "token_hash",
+          "tipo": "TEXT"
+        },
+        {
+          "nome": "usuario_id",
+          "tipo": "INTEGER"
+        },
+        {
+          "nome": "expira_em",
+          "tipo": "INTEGER"
+        }
+      ],
+      "relacionamentos": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "usuarios",
+          "from": "usuario_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    }
+  }
+}

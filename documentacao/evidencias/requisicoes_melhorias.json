@@ -1,0 +1,142 @@
+[
+  {
+    "metodo": "GET",
+    "rota": "/api/auth/me",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/clientes",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  },
+  {
+    "metodo": "POST",
+    "rota": "/api/clientes",
+    "status": 201
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/clientes",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  },
+  {
+    "metodo": "POST",
+    "rota": "/api/clientes",
+    "status": 409
+  },
+  {
+    "metodo": "POST",
+    "rota": "/api/servicos",
+    "status": 201
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/clientes",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  },
+  {
+    "metodo": "PUT",
+    "rota": "/api/servicos/4",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/clientes",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  },
+  {
+    "metodo": "PATCH",
+    "rota": "/api/servicos/4",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  },
+  {
+    "metodo": "DELETE",
+    "rota": "/api/servicos/4",
+    "status": 204
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/clientes",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  },
+  {
+    "metodo": "DELETE",
+    "rota": "/api/clientes/4",
+    "status": 204
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/clientes",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/servicos?busca=&status=&atrasados=0",
+    "status": 200
+  },
+  {
+    "metodo": "GET",
+    "rota": "/api/resumo",
+    "status": 200
+  }
+]

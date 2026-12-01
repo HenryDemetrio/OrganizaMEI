@@ -1,0 +1,18 @@
+{
+  "name": "organizamei",
+  "version": "0.4.1",
+  "private": true,
+  "description": "Clientes, serviços e pagamentos para pequenos prestadores.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node scripts/demonstracao.js",
+    "test": "node --test",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "express": "4.22.3"
+  }
+}

@@ -1,0 +1,24 @@
+ORGANIZAMEI — ATUALIZAÇÃO PARA A VERSÃO 0.4.1
+
+Se você só usa os exemplos, basta extrair este ZIP em uma nova pasta,
+abrir OrganizaMEI e executar iniciar.bat. O banco de exemplo já acompanha o pacote.
+
+Se quiser manter os cadastros que fez na versão anterior:
+1. Encerre o servidor antigo com Ctrl+C e feche os programas que abrem o banco.
+2. Guarde a pasta antiga inteira como cópia de segurança.
+3. Extraia o ZIP atualizado em uma pasta nova, sem misturar os arquivos.
+4. Na pasta ANTIGA, copie data/organizamei.sqlite.
+5. Na pasta NOVA, cole esse arquivo dentro de OrganizaMEI/data, substituindo
+   somente o banco de exemplo. Não copie src, public ou node_modules antigos.
+6. Execute iniciar.bat na pasta NOVA. A atualização das tabelas é automática.
+   Antes da mudança, uma cópia é criada em data/migracoes.
+7. Abra http://127.0.0.1:8000/login.html e confira seus clientes e serviços.
+
+O iniciar.bat mantém os registros da conta existente. Os endereços e detalhes
+novos começam vazios nos cadastros antigos e podem ser preenchidos na edição.
+Não deixe o servidor antigo e o novo abertos na mesma porta.
+
+Node.js 24 ou mais recente é necessário. As dependências já estão neste ZIP.
+Não precisa executar npm install, usar Python ou reinstalar o banco.
+Se o navegador voltar a apresentar timeout, mantenha a configuração de acesso
+que funcionou no seu notebook. Consulte os testes de diagnóstico no guia.

@@ -1,0 +1,57 @@
+✔ Backup mantém os dados e pode ser aberto como banco restaurado (7.811667ms)
+✔ Backup recusa sobrescrever uma cópia existente (2.762604ms)
+▶ Integração da API com SQLite
+  ✔ Banco conectado (41.183483ms)
+  ✔ Consulta sem sessão retorna 401 (5.777593ms)
+  ✔ Cadastro inválido é recusado (9.976881ms)
+  ✔ Cadastro cria conta e cookie HttpOnly (69.946077ms)
+  ✔ Senha não é salva em texto (0.395785ms)
+  ✔ E-mail duplicado retorna 409 (3.258293ms)
+  ✔ Senha incorreta retorna 401 (42.604259ms)
+  ✔ Login correto e consulta da conta (37.164986ms)
+  ✔ Cliente é gravado no banco (4.503185ms)
+  ✔ Consulta e edição de cliente (3.832767ms)
+  ✔ Serviço cadastrado e relacionado ao cliente (14.384603ms)
+  ✔ Data inexistente e valor negativo são recusados (4.248923ms)
+  ✔ Situação e pagamento atualizam o resumo (2.915366ms)
+  ✔ Situação inválida e pagamento em texto são recusados (3.178341ms)
+  ✔ Busca por cliente e filtro de situação (6.118896ms)
+  ✔ Cliente com serviço não pode ser excluído (1.234858ms)
+  ✔ Segunda conta começa sem dados (40.024579ms)
+  ✔ Outra conta não pode editar ou remover registros (2.274933ms)
+  ✔ Outra conta não pode vincular cliente alheio (1.359766ms)
+  ✔ Relacionamento também é protegido no SQL (0.417638ms)
+  ✔ Alterações vindas de outra origem são recusadas (1.58868ms)
+  ✔ Parâmetros SQL não executam texto de injeção (1.312795ms)
+  ✔ Edição completa de serviço mantém situação e pagamento (1.972077ms)
+  ✔ Dados e sessão persistem após reabrir o banco e a API (8.206438ms)
+  ✔ Exclusão de serviço libera exclusão de cliente (3.543451ms)
+  ✔ Logout invalida a sessão no servidor (2.32027ms)
+  ✔ Sessão expirada perde acesso (0.953996ms)
+✔ Integração da API com SQLite (334.200646ms)
+✔ Valores brasileiros e quantidade são interpretados sem cortar casas ou separadores (1.620667ms)
+✔ Atraso considera o prazo e a conclusão, com a data de Brasília (15.574031ms)
+▶ Melhorias de cadastro e acompanhamento pela API
+  ✔ Endereço do cliente é gravado e consultado (6.53348ms)
+  ✔ Cliente repetido com variação de nome e telefone é bloqueado (4.405138ms)
+  ✔ Editar o próprio cliente não é duplicidade; homônimo com outro contato é permitido (4.18746ms)
+  ✔ Endereço e dados opcionais do serviço persistem; total é calculado no servidor (4.565439ms)
+  ✔ Serviço idêntico é bloqueado e serviço em outra data é permitido (6.717857ms)
+  ✔ Editar mantém os campos e respeita duplicidades (4.706812ms)
+  ✔ Valor manual brasileiro e descrição de 110 caracteres são preservados (1.747889ms)
+  ✔ Descrição de 1.000 caracteres é aceita e excesso é recusado sem salvar (5.385522ms)
+  ✔ Valores inválidos, quantidade sem precisão permitida e unidade desconhecida são recusados (7.462097ms)
+  ✔ Medição fracionada funciona e total excedente é rejeitado (5.628598ms)
+  ✔ Serviço antigo fica atrasado, aparece no filtro e sai após a conclusão (8.382982ms)
+  ✔ Busca encontra local, tipo e material (4.637257ms)
+  ✔ Dados iguais em contas diferentes permanecem separados (46.902246ms)
+✔ Melhorias de cadastro e acompanhamento pela API (268.513893ms)
+✔ Banco antigo é atualizado sem perder cadastros e gera uma única cópia de segurança (6.655559ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.525624
